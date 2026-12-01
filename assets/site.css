@@ -142,3 +142,20 @@ button.btn { cursor: pointer; }
 .photo-hero .eyebrow { color: var(--cream); }
 .photo-hero h1 { font-size: clamp(2.6rem, 10vw, 3.6rem); }
 @media (max-width: 600px) { .photo-hero { min-height: 380px; padding-block: 90px 36px; background-position: center, center 50%; } }
+
+/* Optional gift inside the Moonlight Shift RSVP */
+.rsvp .gift legend { font-weight: 500; font-style: italic; }
+.rsvp .gift-choices { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; margin-top: 4px; }
+.rsvp .gift-choices .choice { margin-right: 0; }
+.rsvp .money { position: relative; display: inline-block; width: 120px; }
+.rsvp .money span { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); color: var(--sand); }
+.rsvp .money input { width: 100%; font: inherit; font-size: 1.05rem; color: var(--cream); background: #1d1913; border: 1px solid var(--line); border-radius: 4px; padding: 8px 10px 8px 24px; min-height: 42px; }
+.rsvp .money input:focus { outline: 2px solid var(--brass); outline-offset: 1px; border-color: var(--brass); }
+.rsvp .sponsor-link { color: var(--sand); font-size: 1.02rem; }
+.rsvp-pay { margin-top: 16px; border: 1px solid var(--line); border-radius: 6px; padding: 16px; background: var(--card); display: grid; gap: 10px; justify-items: start; }
+.rsvp-pay .zelle-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.rsvp-pay .zelle-id { font-weight: 700; font-size: 1.15rem; word-break: break-all; user-select: all; -webkit-user-select: all; }
+.rsvp-pay .btn.ghost { min-height: 40px; padding: 6px 16px; font-size: 1.05rem; }
+.rsvp-pay .copied { color: var(--brass); font-size: 0.98rem; }
+.rsvp-pay .copied:empty { display: none; }
+.rsvp-pay .memo, .rsvp-pay .zelle-intro { color: var(--sand); font-size: 1.02rem; }

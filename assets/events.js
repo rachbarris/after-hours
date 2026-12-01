@@ -7,10 +7,11 @@
 // rsvp: the Google Form behind the RSVP button, so people can RSVP right on the
 // page. "form" is the long id in the form's link; the entry numbers come from
 // the form's pre-filled link. Without rsvp, the button opens "signup" instead.
+// gift: the optional "gift of any amount" question; forms without it show no gift section.
 var EVENTS = [
   { date: "2027-01-06", title: "The Moonlight Shift", honor: "Rosh Chodesh Shevat", kind: "", time: "8:00pm-8:50pm (home by 9!)", place: "Address shared upon RSVP", teacher: "", topic: "",
     signup: "https://docs.google.com/forms/d/e/1FAIpQLSfNElEo0aXcuK4euMXVMAaMLesJJXpIqNvQEPLSXYO4Vs1Sdw/viewform",
-    rsvp: { form: "1FAIpQLSfNElEo0aXcuK4euMXVMAaMLesJJXpIqNvQEPLSXYO4Vs1Sdw", name: "entry.1303972338", email: "entry.1117826406", first: "entry.2045363639", ideas: "entry.1792170449" } },
+    rsvp: { form: "1FAIpQLSfNElEo0aXcuK4euMXVMAaMLesJJXpIqNvQEPLSXYO4Vs1Sdw", name: "entry.1303972338", email: "entry.1117826406", first: "entry.2045363639", ideas: "entry.1792170449", gift: "entry.533831568" } },
   { date: "2027-02-03", title: "The Moonlight Shift", honor: "Rosh Chodesh Adar I", kind: "", time: "8:00pm-8:50pm (home by 9!)", place: "Address shared upon RSVP", teacher: "", topic: "",
     signup: "https://docs.google.com/forms/d/e/1FAIpQLSdroYDh65l5sYYlzgjzja9uuT6zIRcFZp5SdwzlmxNJdDXJtA/viewform",
     rsvp: { form: "1FAIpQLSdroYDh65l5sYYlzgjzja9uuT6zIRcFZp5SdwzlmxNJdDXJtA", name: "entry.1303972338", email: "entry.1117826406", first: "entry.2045363639", ideas: "entry.1792170449" } },
@@ -26,6 +27,10 @@ var EVENTS = [
 ];
 
 var RSVP_THANKS = "You’re in! We’ll send location information closer to the date. After all, we’re always home by 9.";
+var GIFT_QUESTION = ["The Moonlight Shift is free and open to all! A gift of any amount helps us pay our expert Torah teachers appropriately and allows us to keep the quality of the experience high.", "Let’s work together to keep this going for a long, long time!"];
+var GIFT_AMOUNTS = ["$18", "$36", "$72", "$100"];  // must match the form's choices exactly
+var VENMO_USERNAME = "Rachel-Abboudi-1";
+var ZELLE_ID = "rachelabboudi@gmail.com";
 var RSVP_IDEAS_QUESTION = "We are working hard to build programming that reflects what the women in Riverdale are craving. Tell us a little bit about the kind of Torah you enjoy learning and what kind of experiences you’d like to see more of in Riverdale. The sky is the limit!";
 
 (function () {
@@ -51,6 +56,23 @@ var RSVP_IDEAS_QUESTION = "We are working hard to build programming that reflect
       .sort(function (a, b) { return parse(a.date) - parse(b.date); });
   }
 
+  // Where the site's pages live relative to this page (the home page vs. pages in a folder).
+  var ROOT = (function () {
+    var s = document.querySelector('script[src$="assets/events.js"]');
+    return s ? s.getAttribute("src").replace("assets/events.js", "") : "";
+  })();
+
+  function giftFields(id) {
+    var choices = GIFT_AMOUNTS.map(function (a) {
+      return '<label class="choice"><input type="radio" name="' + id + '-gift" value="' + a + '"> ' + a + "</label>";
+    }).join("");
+    return '<fieldset class="field gift"><legend class="q">' + GIFT_QUESTION.map(esc).join("<br>") + "</legend>" +
+      '<div class="gift-choices">' + choices +
+        '<label class="choice other"><input type="radio" name="' + id + '-gift" value="other"> Other:</label>' +
+        '<span class="money"><span>$</span><input type="number" id="' + id + '-gift-other" min="1" step="1" inputmode="numeric" aria-label="Other gift amount"></span>' +
+      "</div></fieldset>";
+  }
+
   function rsvpForm(e, id) {
     return '<div class="rsvp" id="' + id + '" hidden>' +
       '<form novalidate data-date="' + e.date + '">' +
@@ -63,10 +85,21 @@ var RSVP_IDEAS_QUESTION = "We are working hard to build programming that reflect
           '<label class="choice"><input type="radio" name="' + id + '-first" value="No"> No</label></fieldset>' +
         '<div class="field"><label class="q" for="' + id + '-ideas">' + esc(RSVP_IDEAS_QUESTION) + "</label>" +
           '<textarea id="' + id + '-ideas"></textarea></div>' +
+        (e.rsvp.gift ? giftFields(id) : "") +
+        '<p class="sponsor-link">Want to sponsor a whole evening? <a href="' + ROOT + 'moonlight/index.html">See sponsorship options</a></p>' +
         '<button type="submit" class="btn">Send my RSVP</button>' +
         '<p class="err" role="alert"></p>' +
       "</form>" +
-      '<div class="rsvp-done" hidden><p class="thanks">' + esc(RSVP_THANKS) + "</p></div>" +
+      '<div class="rsvp-done" hidden><p class="thanks">' + esc(RSVP_THANKS) + "</p>" +
+        '<div class="rsvp-pay" hidden>' +
+          '<p>Thank you for your gift of <strong class="gift-amt"></strong>! You can send it now:</p>' +
+          '<a class="btn venmo-pay" href="https://venmo.com/" target="_blank" rel="noopener">Pay with Venmo</a>' +
+          '<p class="zelle-intro">Or in your bank’s app, send it by Zelle to:</p>' +
+          '<div class="zelle-row"><span class="zelle-id">' + esc(ZELLE_ID) + '</span><button type="button" class="btn ghost copy-zelle">Copy</button></div>' +
+          '<p class="copied" aria-live="polite"></p>' +
+          '<p class="memo">Please add “Moonlight Shift” in the memo.</p>' +
+        "</div>" +
+      "</div>" +
     "</div>";
   }
 
@@ -94,6 +127,17 @@ var RSVP_IDEAS_QUESTION = "We are working hard to build programming that reflect
     "</div>";
   }
 
+  function showPayment(box, e, amount) {
+    var pay = box.querySelector(".rsvp-pay");
+    var note = "Moonlight Shift gift" + (e.honor ? " – " + e.honor : "");
+    pay.querySelector(".gift-amt").textContent = "$" + amount.toLocaleString("en-US");
+    var venmo = pay.querySelector(".venmo-pay");
+    venmo.href = "https://venmo.com/?txn=pay&audience=private&recipients=" + encodeURIComponent(VENMO_USERNAME) +
+      "&amount=" + amount + "&note=" + encodeURIComponent(note);
+    venmo.textContent = "Pay $" + amount.toLocaleString("en-US") + " with Venmo";
+    pay.hidden = false;
+  }
+
   function byDate(date) {
     for (var i = 0; i < EVENTS.length; i++) if (EVENTS[i].date === date) return EVENTS[i];
   }
@@ -109,6 +153,26 @@ var RSVP_IDEAS_QUESTION = "We are working hard to build programming that reflect
         if (!box.hidden) box.querySelector("input").focus();
       });
     });
+    // Typing an "Other" amount picks "Other"; picking "Other" moves to the amount box.
+    root.querySelectorAll(".gift").forEach(function (gift) {
+      var other = gift.querySelector('input[value="other"]'), amount = gift.querySelector('input[type="number"]');
+      amount.addEventListener("focus", function () { other.checked = true; });
+      other.addEventListener("change", function () { amount.focus(); });
+    });
+    root.querySelectorAll(".copy-zelle").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var row = btn.parentNode, copied = row.parentNode.querySelector(".copied");
+        var done = function () { copied.textContent = "Copied! Paste it into Zelle."; };
+        var fallback = function () {
+          var r = document.createRange(); r.selectNodeContents(row.querySelector(".zelle-id"));
+          var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
+          try { if (document.execCommand("copy")) { done(); return; } } catch (x) {}
+          copied.textContent = "Selected. Press and hold (or Ctrl+C) to copy.";
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(ZELLE_ID).then(done, fallback);
+        else fallback();
+      });
+    });
     root.querySelectorAll(".rsvp form").forEach(function (form) {
       form.addEventListener("submit", function (ev) {
         ev.preventDefault();
@@ -119,10 +183,15 @@ var RSVP_IDEAS_QUESTION = "We are working hard to build programming that reflect
         var email = document.getElementById(id + "-email").value.trim();
         var first = form.querySelector('input[name="' + id + '-first"]:checked');
         var ideas = document.getElementById(id + "-ideas").value.trim();
+        var giftPick = form.querySelector('input[name="' + id + '-gift"]:checked');
+        var giftOther = document.getElementById(id + "-gift-other");
+        var giftAmount = 0;
+        if (giftPick) giftAmount = giftPick.value === "other" ? Math.round(Number(giftOther.value)) : Number(giftPick.value.replace("$", ""));
         var missing = [];
         if (!name) missing.push("your name");
         if (!/^\S+@\S+\.\S+$/.test(email)) missing.push("a valid email");
         if (!first) missing.push("whether this is your first time");
+        if (giftPick && !(giftAmount > 0)) missing.push("your gift amount");
         if (missing.length) { err.textContent = "Please add " + missing.join(", ") + "."; return; }
         err.textContent = "";
 
@@ -131,6 +200,14 @@ var RSVP_IDEAS_QUESTION = "We are working hard to build programming that reflect
         data.append(e.rsvp.email, email);
         data.append(e.rsvp.first, first.value);
         data.append(e.rsvp.ideas, ideas);
+        if (e.rsvp.gift && giftPick) {
+          if (giftPick.value === "other") {
+            data.append(e.rsvp.gift, "__other_option__");
+            data.append(e.rsvp.gift + ".other_option_response", String(giftAmount));
+          } else {
+            data.append(e.rsvp.gift, giftPick.value);
+          }
+        }
         var send = form.querySelector('button[type="submit"]');
         send.disabled = true;
         send.textContent = "Sending…";
@@ -138,6 +215,7 @@ var RSVP_IDEAS_QUESTION = "We are working hard to build programming that reflect
           .then(function () {
             form.hidden = true;
             box.querySelector(".rsvp-done").hidden = false;
+            if (giftAmount > 0) showPayment(box, e, giftAmount);
             var opener = box.parentNode.querySelector(".rsvp-open");
             if (opener) { opener.textContent = "RSVP sent"; opener.disabled = true; }
           })
