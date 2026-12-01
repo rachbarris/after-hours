@@ -26,7 +26,7 @@ var EVENTS = [
     rsvp: { form: "1FAIpQLSdRanKZAVebIeqGi52Hjha5AVwagm1NCZQG-h98IRyRJ7SaTg", name: "entry.1303972338", email: "entry.1117826406", first: "entry.2045363639", gift: "entry.1920386456" } }
 ];
 
-var RSVP_THANKS = "You’re in! We’ll send location information closer to the date. After all, we’re always home by 9.";
+var RSVP_THANKS = "You’re in! We’ll send location information closer to the date.";
 var GIFT_QUESTION = ["The Moonlight Shift is free and open to all! A gift of any amount helps us pay our expert Torah teachers appropriately and allows us to keep the quality of the experience high.", "Let’s work together to keep this going for a long, long time!"];
 var GIFT_AMOUNTS = ["$18", "$36", "$72", "$100"];  // must match the form's choices exactly
 var VENMO_USERNAME = "Rachel-Abboudi-1";
