@@ -11,19 +11,19 @@
 var EVENTS = [
   { date: "2027-01-06", title: "The Moonlight Shift", honor: "Rosh Chodesh Shevat", kind: "", time: "8:00pm-8:50pm (home by 9!)", place: "Address shared upon RSVP", teacher: "", topic: "",
     signup: "https://docs.google.com/forms/d/e/1FAIpQLSfNElEo0aXcuK4euMXVMAaMLesJJXpIqNvQEPLSXYO4Vs1Sdw/viewform",
-    rsvp: { form: "1FAIpQLSfNElEo0aXcuK4euMXVMAaMLesJJXpIqNvQEPLSXYO4Vs1Sdw", name: "entry.1303972338", email: "entry.1117826406", first: "entry.2045363639", ideas: "entry.1792170449", gift: "entry.533831568" } },
+    rsvp: { form: "1FAIpQLSfNElEo0aXcuK4euMXVMAaMLesJJXpIqNvQEPLSXYO4Vs1Sdw", name: "entry.1303972338", email: "entry.1117826406", first: "entry.2045363639", gift: "entry.533831568" } },
   { date: "2027-02-03", title: "The Moonlight Shift", honor: "Rosh Chodesh Adar I", kind: "", time: "8:00pm-8:50pm (home by 9!)", place: "Address shared upon RSVP", teacher: "", topic: "",
     signup: "https://docs.google.com/forms/d/e/1FAIpQLSdroYDh65l5sYYlzgjzja9uuT6zIRcFZp5SdwzlmxNJdDXJtA/viewform",
-    rsvp: { form: "1FAIpQLSdroYDh65l5sYYlzgjzja9uuT6zIRcFZp5SdwzlmxNJdDXJtA", name: "entry.1303972338", email: "entry.1117826406", first: "entry.2045363639", ideas: "entry.1792170449" } },
+    rsvp: { form: "1FAIpQLSdroYDh65l5sYYlzgjzja9uuT6zIRcFZp5SdwzlmxNJdDXJtA", name: "entry.1303972338", email: "entry.1117826406", first: "entry.2045363639" } },
   { date: "2027-03-09", title: "The Moonlight Shift", honor: "Rosh Chodesh Adar II", kind: "", time: "8:00pm-8:50pm (home by 9!)", place: "Address shared upon RSVP", teacher: "", topic: "",
     signup: "https://docs.google.com/forms/d/e/1FAIpQLSfjrwiLN5BxrI5WaneZUr41z2yXwZQ2zOM7t74SFUO3V0NeHw/viewform",
-    rsvp: { form: "1FAIpQLSfjrwiLN5BxrI5WaneZUr41z2yXwZQ2zOM7t74SFUO3V0NeHw", name: "entry.1303972338", email: "entry.1117826406", first: "entry.2045363639", ideas: "entry.1792170449" } },
+    rsvp: { form: "1FAIpQLSfjrwiLN5BxrI5WaneZUr41z2yXwZQ2zOM7t74SFUO3V0NeHw", name: "entry.1303972338", email: "entry.1117826406", first: "entry.2045363639" } },
   { date: "2027-05-05", title: "The Moonlight Shift", honor: "Rosh Chodesh Iyar", kind: "", time: "8:00pm-8:50pm (home by 9!)", place: "Address shared upon RSVP", teacher: "", topic: "",
     signup: "https://docs.google.com/forms/d/e/1FAIpQLSffME9RO_u529XfGFLcpwQI-F5alxdQpmwnQNYJUXDubCcEGQ/viewform",
-    rsvp: { form: "1FAIpQLSffME9RO_u529XfGFLcpwQI-F5alxdQpmwnQNYJUXDubCcEGQ", name: "entry.1303972338", email: "entry.1117826406", first: "entry.2045363639", ideas: "entry.1792170449" } },
+    rsvp: { form: "1FAIpQLSffME9RO_u529XfGFLcpwQI-F5alxdQpmwnQNYJUXDubCcEGQ", name: "entry.1303972338", email: "entry.1117826406", first: "entry.2045363639" } },
   { date: "2027-06-02", title: "The Moonlight Shift", honor: "Rosh Chodesh Sivan", kind: "", time: "8:00pm-8:50pm (home by 9!)", place: "Address shared upon RSVP", teacher: "", topic: "",
     signup: "https://docs.google.com/forms/d/e/1FAIpQLSdRanKZAVebIeqGi52Hjha5AVwagm1NCZQG-h98IRyRJ7SaTg/viewform",
-    rsvp: { form: "1FAIpQLSdRanKZAVebIeqGi52Hjha5AVwagm1NCZQG-h98IRyRJ7SaTg", name: "entry.1303972338", email: "entry.1117826406", first: "entry.2045363639", ideas: "entry.1792170449" } }
+    rsvp: { form: "1FAIpQLSdRanKZAVebIeqGi52Hjha5AVwagm1NCZQG-h98IRyRJ7SaTg", name: "entry.1303972338", email: "entry.1117826406", first: "entry.2045363639" } }
 ];
 
 var RSVP_THANKS = "You’re in! We’ll send location information closer to the date. After all, we’re always home by 9.";
@@ -31,7 +31,6 @@ var GIFT_QUESTION = ["The Moonlight Shift is free and open to all! A gift of any
 var GIFT_AMOUNTS = ["$18", "$36", "$72", "$100"];  // must match the form's choices exactly
 var VENMO_USERNAME = "Rachel-Abboudi-1";
 var ZELLE_ID = "rachelabboudi@gmail.com";
-var RSVP_IDEAS_QUESTION = "We are working hard to build programming that reflects what the women in Riverdale are craving. Tell us a little bit about the kind of Torah you enjoy learning and what kind of experiences you’d like to see more of in Riverdale. The sky is the limit!";
 
 (function () {
   var MONTHS = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
@@ -83,8 +82,6 @@ var RSVP_IDEAS_QUESTION = "We are working hard to build programming that reflect
         '<fieldset class="field"><legend class="q">Is this your first time participating in The After Hours Beit Midrash? <span class="req">*</span></legend>' +
           '<label class="choice"><input type="radio" name="' + id + '-first" value="Yes"> Yes</label>' +
           '<label class="choice"><input type="radio" name="' + id + '-first" value="No"> No</label></fieldset>' +
-        '<div class="field"><label class="q" for="' + id + '-ideas">' + esc(RSVP_IDEAS_QUESTION) + "</label>" +
-          '<textarea id="' + id + '-ideas"></textarea></div>' +
         (e.rsvp.gift ? giftFields(id) : "") +
         '<p class="sponsor-link">Want to sponsor a whole evening? <a href="' + ROOT + 'moonlight/index.html">See sponsorship options</a></p>' +
         '<button type="submit" class="btn">Send my RSVP</button>' +
@@ -182,7 +179,6 @@ var RSVP_IDEAS_QUESTION = "We are working hard to build programming that reflect
         var name = document.getElementById(id + "-name").value.trim();
         var email = document.getElementById(id + "-email").value.trim();
         var first = form.querySelector('input[name="' + id + '-first"]:checked');
-        var ideas = document.getElementById(id + "-ideas").value.trim();
         var giftPick = form.querySelector('input[name="' + id + '-gift"]:checked');
         var giftOther = document.getElementById(id + "-gift-other");
         var giftAmount = 0;
@@ -199,7 +195,6 @@ var RSVP_IDEAS_QUESTION = "We are working hard to build programming that reflect
         data.append(e.rsvp.name, name);
         data.append(e.rsvp.email, email);
         data.append(e.rsvp.first, first.value);
-        data.append(e.rsvp.ideas, ideas);
         if (e.rsvp.gift && giftPick) {
           if (giftPick.value === "other") {
             data.append(e.rsvp.gift, "__other_option__");
