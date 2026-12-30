@@ -182,7 +182,7 @@ page("index.html", "The After Hours Beit Midrash", f'''<header class="hero">
       <span class="small">BEIT MIDRASH</span>
     </div>
     <div class="btn-row">
-      <a class="btn" href="https://preview.mailerlite.io/preview/2641590/sites/198860085125973825/afterhoursbeitmidrash" target="_blank" rel="noopener">Join our mailing list</a>
+      <a class="btn" href="https://afterhoursbeitmidrash.subscribepage.io/?utm_id=97760_v0_s00_e0_tv3" target="_blank" rel="noopener">Join our mailing list</a>
     </div>
     <hr class="rule">
     <figure class="arch-photo">
