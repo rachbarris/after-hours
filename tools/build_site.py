@@ -181,6 +181,9 @@ page("index.html", "The After Hours Beit Midrash", f'''<header class="hero">
       <span class="big">AFTER HOURS</span>
       <span class="small">BEIT MIDRASH</span>
     </div>
+    <div class="btn-row">
+      <a class="btn" href="https://preview.mailerlite.io/preview/2641590/sites/198860085125973825/afterhoursbeitmidrash" target="_blank" rel="noopener">Join our mailing list</a>
+    </div>
     <hr class="rule">
     <figure class="arch-photo">
       <img src="{{up}}assets/img/around-the-table.jpg" width="360" height="480" alt="Women learning together around a dining room table under a chandelier, seen through an arched doorway.">
